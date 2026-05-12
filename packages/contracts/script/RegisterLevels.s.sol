@@ -13,14 +13,14 @@ import {StorageHeistFactory} from "../src/levels/07-StorageHeist/StorageHeistFac
 import {NadOracleFactory} from "../src/levels/08-NadOracle/NadOracleFactory.sol";
 
 contract RegisterLevels is Script {
-    // Replace with deployed Monaut address before running
-    address constant MONAUT_ADDRESS = address(0);
-
     function run() external {
+        address monautAddr = vm.envAddress("MONAUT_ADDRESS");
+        require(monautAddr != address(0), "MONAUT_ADDRESS not set");
+
         uint256 deployerKey = vm.envUint("DEPLOYER_PRIVATE_KEY");
         vm.startBroadcast(deployerKey);
 
-        Monaut monaut = Monaut(MONAUT_ADDRESS);
+        Monaut monaut = Monaut(monautAddr);
 
         HelloMonadFactory f1 = new HelloMonadFactory();
         monaut.registerLevelFactory(address(f1));

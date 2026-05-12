@@ -4,6 +4,7 @@ pragma solidity ^0.8.20;
 import {Test} from "forge-std/Test.sol";
 import {Monaut} from "../../src/core/Monaut.sol";
 import {LevelFactory} from "../../src/core/LevelFactory.sol";
+import {Ownable} from "@openzeppelin/contracts/access/Ownable.sol";
 
 contract MockLevel {
     bool public shouldValidate;
@@ -44,7 +45,7 @@ contract MonautTest is Test {
     function test_onlyOwnerCanRegisterFactory() public {
         MockFactory factory = new MockFactory(true);
         vm.prank(player);
-        vm.expectRevert("not owner");
+        vm.expectRevert(abi.encodeWithSelector(Ownable.OwnableUnauthorizedAccount.selector, player));
         monaut.registerLevelFactory(address(factory));
     }
 
