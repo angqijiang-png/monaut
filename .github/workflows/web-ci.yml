@@ -1,0 +1,31 @@
+name: Web CI
+
+on:
+  pull_request:
+    paths:
+      - 'packages/web/**'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v3
+        with:
+          version: 9
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build web
+        run: pnpm --filter @monaut/web build
+        env:
+          NEXT_PUBLIC_MONAD_TESTNET_RPC: https://testnet-rpc.monad.xyz
+          NEXT_PUBLIC_MONAD_MAINNET_RPC: https://rpc.monad.xyz
+          NEXT_PUBLIC_WC_PROJECT_ID: ci-placeholder
